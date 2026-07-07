@@ -1,0 +1,20 @@
+<h1 class="text-center">📖 פרטי מתכון</h1>
+
+<div class="card mx-auto mt-4" style="width: 400px;" dir="rtl">
+    <img [src]="'http://localhost:1234/img/' + recipe?.Img" [alt]="recipe?.RecipeName" class="card-img-top"
+        style="height: 250px; object-fit: cover;" />
+
+    <div class="card-body text-end">
+        <h4 class="card-title text-center">{{ recipe.RecipeName }}</h4>
+        <p class="card-text">👤 <strong>נכתב ע"י המשתמש שהקוד שלו הוא:</strong> {{ recipe.userCode }}</p>
+        <p class="card-text">📈 <strong>רמת קושי:</strong> {{ recipe?.Level }}</p>
+        <p class="card-text">⏱️ <strong>זמן ההכנה:</strong> {{ recipe.Time }}</p>
+        <p class="card-text">🍽️ <strong>סוג:</strong> {{ recipe.Type }}</p>
+        <p class="card-text">🧂 <strong>רכיבים:</strong></p>
+        @for (item of recipe.componentArray; track item._id) {
+        <li class="list-group-item text-end">
+            {{ item.component }} - {{ item.amount }}
+        </li>
+        }
+    </div>
+</div>

@@ -1,0 +1,61 @@
+<h2 class="text-center mt-4">👤 הרשמה למערכת</h2>
+
+<div class="container mt-4" dir="rtl">
+  <form (ngSubmit)="registerUser()" #registerForm="ngForm">
+    <div class="mb-3">
+      <label>שם משתמש</label>
+      <input [(ngModel)]="register.NameUser" name="NameUser" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>סיסמה</label>
+      <input [(ngModel)]="register.PassUser" name="PassUser" class="form-control" required type="password">
+    </div>
+
+    <div class="mb-3">
+      <label>טלפון</label>
+      <input [(ngModel)]="register.PhonUser" name="PhonUser" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label>כתובת</label>
+      <input [(ngModel)]="register.AddressUser" name="AddressUser" class="form-control">
+    </div>
+
+    <!-- <div class="mb-3">
+      <label>האם המשתמש מנהל?</label>
+      <select [(ngModel)]="register.IsManasser" name="IsManasser" class="form-select">
+        <option [ngValue]="true">כן</option>
+        <option [ngValue]="false">לא</option>
+      </select>
+    </div> -->
+
+    <hr>
+    <h5>📌 מתכונים אהובים</h5>
+
+    <div class="mb-3">
+      <label for="favoriteSelect">בחר מתכון מהרשימה</label>
+      <select [(ngModel)]="newFavoriteId" name="favoriteSelect" id="favoriteSelect" class="form-select">
+        <option value="" disabled selected>❤️ בחר מתכון אהוב עליך </option>
+        @for (recipe of allRecipes; track recipe._id) {
+        <option [value]="recipe._id">{{ recipe.RecipeName }}</option>
+        }
+      </select>
+      <button type="button" class="btn btn-outline-primary mt-2 w-100" (click)="addFavorite()">➕ הוסף לרשימת
+        אהובים</button>
+    </div>
+
+    @if (allRecipes.length === 0) {
+    <div class="text-muted">אין מתכונים זמינים</div>
+    }
+
+
+    <ul class="list-group mb-3">
+      @for (id of register.FavoriteRecipes; track id) {
+      <li class="list-group-item">{{ id }}</li>
+      }
+    </ul>
+
+    <button type="submit" class="btn btn-primary w-100">📥 הירשם</button>
+  </form>
+</div>

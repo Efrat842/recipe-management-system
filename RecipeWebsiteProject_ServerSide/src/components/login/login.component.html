@@ -1,0 +1,17 @@
+
+<h2 class="text-center mt-4">עמוד התחברות</h2>
+
+<div class="container mt-4" dir="rtl">
+    <form (ngSubmit)="saveLoginUser()" #recipeForm="ngForm">
+        <div class="mb-3">
+            <label>שם משתמש</label>
+            <input [(ngModel)]="LoginUser.NameUser" name="NameUser" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>סיסמת משתמש</label>
+            <input [(ngModel)]="LoginUser.PassUser" name="PassUser" class="form-control" required required type="password">
+        </div>
+        <button type="submit" class="btn btn-primary w-100">💾בדיקה אם אתה מחובר </button>
+    </form>
+</div>
+

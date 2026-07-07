@@ -1,0 +1,60 @@
+<h2 class="text-center mt-4">➕ הוספת מתכון חדש</h2>
+
+<div class="container mt-4" dir="rtl">
+    <form (ngSubmit)="saveRecipe()" #recipeForm="ngForm">
+        <div class="mb-3">
+            <label>שם מתכון</label>
+            <input [(ngModel)]="newRecipe.RecipeName" name="name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>רמת קושי</label>
+            <input [(ngModel)]="newRecipe.Level" name="level" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>זמן הכנה</label>
+            <input [(ngModel)]="newRecipe.Time" name="time" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>סוג מתכון</label>
+            <input [(ngModel)]="newRecipe.Type" name="type" class="form-control">
+        </div>
+
+        <!-- <div class="mb-3">
+            <label>קוד משתמש</label>
+            <input [(ngModel)]="newRecipe.userCode" name="userCode" class="form-control">
+        </div> -->
+
+        <div class="mb-3">
+            <label>תמונה (שם הקובץ בלבד)</label>
+            <input [(ngModel)]="newRecipe.Img" name="img" class="form-control">
+        </div>
+
+        <hr>
+
+        <h5>🧂 רכיבים</h5>
+        <div class="row g-2 mb-2">
+            <div class="col">
+                <input [(ngModel)]="newComponent.component" name="component" placeholder="רכיב" class="form-control">
+            </div>
+            <div class="col">
+                <input [(ngModel)]="newComponent.amount" name="amount" placeholder="כמות" class="form-control">
+            </div>
+            <div class="col-auto">
+                <button type="button" class="btn btn-success" (click)="addComponent()">➕ הוסף רכיב</button>
+            </div>
+        </div>
+
+        <ul class="list-group mb-3">
+            @for (item of newRecipe.componentArray; track item) {
+            <li class="list-group-item">
+                {{ item.component }} - {{ item.amount }}
+            </li>
+            }
+        </ul>
+
+        <button type="submit" class="btn btn-primary w-100">💾 שמור מתכון</button>
+    </form>
+</div>

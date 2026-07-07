@@ -1,0 +1,27 @@
+<h1 style="text-align: center;">📋 רשימת מתכונים למחיקה</h1>
+
+<div class="row">
+  @for (recipe of recipes; track recipe._id) {
+    <div class="col-md-4 mb-4">
+      <div class="card h-100" style="width: 400px">
+        <img [src]="'http://localhost:1234/img/' + recipe.Img" [alt]="recipe.RecipeName"
+             class="card-img-top rounded-top" style="height: 220px; object-fit: cover;" />
+        <div class="card-body text-center">
+          <h4 class="card-title">{{ recipe.RecipeName }}</h4>
+          <p class="card-text">{{ recipe.Level }}</p>
+
+          @if (canDelete(recipe)) {
+            <button class="btn btn-danger" (click)="deleteRecipe(recipe)">
+              🗑️ למחיקת המתכון
+            </button>
+            @if (isManagerDeletingOthers(recipe)) {
+              <div class="text-muted mt-1">ניתן למחוק כי אתה מנהל</div>
+            }
+          } @else {
+            <div class="text-muted">אין לך הרשאה למחוק מתכון זה</div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
